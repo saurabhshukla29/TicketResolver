@@ -1,0 +1,42 @@
+package com.supportIQ.ticket_service.Services;
+
+import com.supportIQ.ticket_service.Entities.Tickets;
+import com.supportIQ.ticket_service.Repositories.TicketsRepo;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class TicketsService {
+    private TicketsRepo ticketsRepo;
+
+    public TicketsService(TicketsRepo ticketsRepo) {
+        this.ticketsRepo = ticketsRepo;
+    }
+
+    public Tickets createTickets(Tickets tickets) {
+        Tickets TicketResp = ticketsRepo.save(tickets);
+        return TicketResp;
+    }
+
+    public Tickets getTickets(long id){
+        Optional<Tickets> tickets =  ticketsRepo.findById(id);
+
+        if(tickets.isPresent()) {
+            return tickets.get();
+        }
+        return null;
+    }
+
+    public List<Tickets> getAllTickets(){
+        return ticketsRepo.findAll();
+    }
+
+    public Tickets updateTickets(long id, Tickets tickets) {
+
+        return ticketsRepo.save(tickets);
+    }
+}
