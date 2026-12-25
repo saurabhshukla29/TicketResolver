@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ticketServices
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: limequarry123
+    ports:
+      - "5432:5432"

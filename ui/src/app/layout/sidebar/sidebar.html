@@ -1,0 +1,30 @@
+<aside class="sidebar">
+  <a class="brand" routerLink="/" aria-label="Ticket Resolver home">
+    <span class="brand-mark">T</span>
+    <span>Ticket Resolver</span>
+  </a>
+
+  <nav class="nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <span class="nav-icon">&#8962;</span><span>Home</span>
+    </a>
+    <a routerLink="/tickets" routerLinkActive="active">
+      <span class="nav-icon">&#9638;</span><span>My tickets</span>
+    </a>
+    <a routerLink="/tickets/new" routerLinkActive="active">
+      <span class="nav-icon">+</span><span>New ticket</span>
+    </a>
+    <a routerLink="/dashboard" routerLinkActive="active">
+      <span class="nav-icon">&#9783;</span><span>Agent dashboard</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button class="help"><span>?</span> Help center</button>
+    <a class="profile" routerLink="/login">
+      <span class="avatar">AM</span>
+      <span><strong>Alex Morgan</strong><small>Customer</small></span>
+      <span class="dots">•••</span>
+    </a>
+  </div>
+</aside>

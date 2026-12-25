@@ -1,0 +1,61 @@
+<div class="app-shell">
+  <app-sidebar />
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CUSTOMER PORTAL</p>
+        <h1>Good morning, Alex</h1>
+      </div>
+      <div class="actions">
+        <button class="icon-button" aria-label="Notifications">&#128276;<i></i></button>
+        <a class="primary" routerLink="/tickets/new"><span>+</span> New ticket</a>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p>SUPPORT CENTER</p>
+        <h2>How can we help you today?</h2>
+      </div>
+      <form class="search"><span>&#9906;</span><input placeholder="Search for help..." /></form>
+    </section>
+
+    <section class="stats">
+      <article><span class="stat-icon purple">&#9638;</span><div><small>Open tickets</small><strong>4</strong></div><em>2 updates</em></article>
+      <article><span class="stat-icon amber">&#9716;</span><div><small>Pending</small><strong>2</strong></div><em>Needs action</em></article>
+      <article><span class="stat-icon green">&#10003;</span><div><small>Resolved</small><strong>18</strong></div><em>This month</em></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel ticket-panel">
+        <div class="panel-head"><div><p>RECENT ACTIVITY</p><h3>Your tickets</h3></div><a routerLink="/tickets">View all <span>→</span></a></div>
+        <div class="ticket-list">
+          <article>
+            <div class="ticket-status indigo"></div>
+            <div class="ticket-main"><div><strong>Unable to access my account</strong><span class="priority">High</span></div><small>#TKT-1042 · Updated 12 min ago</small></div>
+            <div class="ticket-meta"><span class="status open">Open</span><span>Billing</span></div>
+          </article>
+          <article>
+            <div class="ticket-status amber-bar"></div>
+            <div class="ticket-main"><div><strong>Invoice payment not reflected</strong></div><small>#TKT-1038 · Updated 2 hours ago</small></div>
+            <div class="ticket-meta"><span class="status pending">Pending</span><span>Payments</span></div>
+          </article>
+          <article>
+            <div class="ticket-status green-bar"></div>
+            <div class="ticket-main"><div><strong>Update workspace permissions</strong></div><small>#TKT-1029 · Updated yesterday</small></div>
+            <div class="ticket-meta"><span class="status resolved">Resolved</span><span>Account</span></div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="panel quick-panel">
+        <div class="panel-head"><div><p>QUICK LINKS</p><h3>Get help faster</h3></div></div>
+        <div class="quick-links">
+          <a routerLink="/tickets/new"><span class="quick-icon purple">＋</span><div><strong>Create a ticket</strong><small>Tell us what went wrong</small></div><b>→</b></a>
+          <a href="#"><span class="quick-icon blue">&#128196;</span><div><strong>Browse documentation</strong><small>Find answers and guides</small></div><b>→</b></a>
+          <a href="#"><span class="quick-icon green">&#9993;</span><div><strong>Contact support</strong><small>Average reply: 30 min</small></div><b>→</b></a>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>

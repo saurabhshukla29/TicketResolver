@@ -1,0 +1,49 @@
+:host { display: block; }
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 10;
+  width: 238px; padding: 26px 18px 18px;
+  background: #fff; border-right: 1px solid #edf0f5;
+  display: flex; flex-direction: column;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; padding: 0 10px 34px;
+  color: #20263a; text-decoration: none; font-family: 'Manrope'; font-size: 20px; font-weight: 700;
+}
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center; color: white;
+  background: #6756d9; box-shadow: 0 6px 14px rgba(103,86,217,.22);
+}
+.nav { display: grid; gap: 6px; }
+.nav a {
+  height: 44px; display: flex; align-items: center; gap: 12px;
+  padding: 0 12px; border-radius: 9px; color: #697188;
+  text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.nav a.active { color: #5d4fc3; background: #f1effd; }
+.nav-icon {
+  width: 20px; text-align: center; font-size: 18px;
+  line-height: 20px;
+}
+.sidebar-bottom { margin-top: auto; display: grid; gap: 10px; }
+.help {
+  height: 42px; border: 0; background: transparent; color: #697188;
+  display: flex; align-items: center; gap: 12px; padding: 0 12px; cursor: pointer;
+}
+.help span {
+  width: 20px; height: 20px; border: 1.5px solid #a4aabd; border-radius: 50%;
+  display: grid; place-items: center; font-size: 12px;
+}
+.profile {
+  display: grid; grid-template-columns: 38px 1fr auto; align-items: center;
+  gap: 9px; padding: 12px 8px 4px; border-top: 1px solid #edf0f5;
+  color: #252b3b; text-decoration: none;
+}
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%; background: #e9edf5;
+  display: grid; place-items: center; color: #596176; font-size: 12px; font-weight: 700;
+}
+.profile strong, .profile small { display: block; }
+.profile strong { font-size: 13px; }
+.profile small { color: #969dad; font-size: 11px; margin-top: 2px; }
+.dots { color: #9da3af; font-size: 11px; }
