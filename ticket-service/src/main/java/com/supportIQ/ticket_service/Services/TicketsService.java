@@ -1,7 +1,9 @@
 package com.supportIQ.ticket_service.Services;
 
+import com.supportIQ.ticket_service.Dtos.TicketRequest;
 import com.supportIQ.ticket_service.Entities.Tickets;
 import com.supportIQ.ticket_service.Repositories.TicketsRepo;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -11,15 +13,18 @@ import java.util.Optional;
 
 @Service
 public class TicketsService {
-    private TicketsRepo ticketsRepo;
+    private final TicketsRepo ticketsRepo;
 
     public TicketsService(TicketsRepo ticketsRepo) {
         this.ticketsRepo = ticketsRepo;
     }
 
-    public Tickets createTickets(Tickets tickets) {
-        Tickets TicketResp = ticketsRepo.save(tickets);
-        return TicketResp;
+    public Tickets createTickets(TicketRequest ticketReq) {
+        Tickets ticket = new Tickets();
+        ticket.setTitle(ticketReq.title());
+        ticket.setType(ticketReq.Type());
+        ticket.setDescription(ticketReq.description());
+        return ticketsRepo.save(ticket);
     }
 
     public Tickets getTickets(long id){
@@ -35,8 +40,11 @@ public class TicketsService {
         return ticketsRepo.findAll();
     }
 
-    public Tickets updateTickets(long id, Tickets tickets) {
-
-        return ticketsRepo.save(tickets);
+    public Tickets updateTickets(long id, TicketRequest ticketReq) {
+        Tickets ticket = getTickets(id);
+        ticket.setTitle(ticketReq.title());
+        ticket.setType(ticketReq.Type());
+        ticket.setDescription(ticketReq.description());
+        return ticketsRepo.save(ticket);
     }
 }

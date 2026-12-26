@@ -8,4 +8,9 @@ import { Sidebar } from '../../layout/sidebar/sidebar';
   styleUrl: './ticket-create.css',
   templateUrl: './ticket-create.html',
 })
-export class TicketCreate {}
+export class TicketCreate {
+  submitTicket() {
+    // implement the logic to submit the ticket here
+    console.log('Submitting ticket...');
+  }
+}

@@ -1,11 +1,68 @@
-<div class="app-shell"><app-sidebar/><main class="main">
-<header class="topbar"><div><p>CUSTOMER PORTAL</p><h1>Create a ticket</h1></div><a class="back" routerLink="/tickets">← Back to tickets</a></header>
-<section class="form-wrap"><div class="form-card">
-<div class="form-head"><span class="step active">1</span><div><p>NEW REQUEST</p><h2>Tell us what happened</h2></div></div>
-<form><label>Subject<input placeholder="A short summary of the issue" /></label>
-<div class="row"><label>Category<select><option>Choose a category</option><option>Account & access</option><option>Billing & payments</option></select></label><label>Priority<select><option>Normal</option><option>Low</option><option>High</option></select></label></div>
-<label>Description<textarea placeholder="Describe the issue, steps to reproduce, and what you expected to happen..."></textarea></label>
-<label>Attachment<div class="upload"><span>↥</span><div><strong>Upload a file</strong><small>PNG, JPG or PDF up to 10 MB</small></div><button type="button">Browse</button></div></label>
-<div class="form-actions"><button type="button" class="cancel">Cancel</button><button type="button" class="submit">Submit ticket</button></div></form>
-</div><aside class="tips"><h3>Before you submit</h3><p>Include these details to help us resolve your issue faster.</p><ul><li><span>✓</span>What you expected</li><li><span>✓</span>What happened instead</li><li><span>✓</span>Steps to reproduce</li><li><span>✓</span>Relevant screenshots</li></ul></aside></section>
-</main></div>
+<div class="app-shell">
+  <app-sidebar />
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p>CUSTOMER PORTAL</p>
+        <h1>Create a ticket</h1>
+      </div>
+      <a class="back" routerLink="/tickets">← Back to tickets</a>
+    </header>
+    <section class="form-wrap">
+      <div class="form-card">
+        <div class="form-head">
+          <span class="step active">1</span>
+          <div>
+            <p>NEW REQUEST</p>
+            <h2>Tell us what happened</h2>
+          </div>
+        </div>
+        <form>
+          <label>Subject<input placeholder="A short summary of the issue" /></label>
+          <div class="row">
+            <label
+              >Category<select>
+                <option>Choose a category</option>
+                <option>Account & access</option>
+                <option>Billing & payments</option>
+              </select></label
+            ><label
+              >Priority<select>
+                <option>Normal</option>
+                <option>Low</option>
+                <option>High</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Description<textarea
+              placeholder="Describe the issue, steps to reproduce, and what you expected to happen..."
+            ></textarea>
+          </label>
+          <label
+            >Attachment
+            <div class="upload">
+              <span>↥</span>
+              <div><strong>Upload a file</strong><small>PNG, JPG or PDF up to 10 MB</small></div>
+              <button type="button">Browse</button>
+            </div></label
+          >
+          <div class="form-actions">
+            <button type="button" class="cancel">Cancel</button
+            ><button type="button" class="submit" (click)="submitTicket()">Submit ticket</button>
+          </div>
+        </form>
+      </div>
+      <aside class="tips">
+        <h3>Before you submit</h3>
+        <p>Include these details to help us resolve your issue faster.</p>
+        <ul>
+          <li><span>✓</span>What you expected</li>
+          <li><span>✓</span>What happened instead</li>
+          <li><span>✓</span>Steps to reproduce</li>
+          <li><span>✓</span>Relevant screenshots</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+</div>
