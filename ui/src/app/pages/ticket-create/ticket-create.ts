@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Sidebar } from '../../layout/sidebar/sidebar';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [RouterLink, Sidebar],
@@ -9,8 +10,15 @@ import { Sidebar } from '../../layout/sidebar/sidebar';
   templateUrl: './ticket-create.html',
 })
 export class TicketCreate {
-  submitTicket() {
-    // implement the logic to submit the ticket here
-    console.log('Submitting ticket...');
+  private http = inject(HttpClient);
+  private router = inject(Router);
+
+  submitTicket(event: Event, title: string, category: string, priority: string, description: string) {
+    event.preventDefault();
+    this.http.post('/api/tickets', { title, category, priority, description })
+      .subscribe({
+      next: () => this.router.navigateByUrl('/tickets'),
+      error: () => alert('Could not create ticket'),
+    });
   }
 }

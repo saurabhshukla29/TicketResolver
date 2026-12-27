@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 
 public record TicketRequest(
         @NotBlank String title,
-        @NotBlank String Type,
-        @NotBlank String description) {}
+        @NotBlank String description,
+        @NotBlank String category,
+        @NotBlank String priority,
+        @NotBlank String status) {}
 

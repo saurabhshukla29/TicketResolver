@@ -19,7 +19,7 @@ export class Login {
 
   login(event: Event, email: string, password: string) {
     event.preventDefault();
-    this.http.post<{ accessToken: string }>('http://localhost:8081/api/auth/login', { Email: email, Password: password })
+    this.http.post<{ accessToken: string }>('/api/auth/login', { Email: email, Password: password })
       .subscribe({
         next: res => {  this.auth.token.set(res.accessToken); 
                         this.router.navigateByUrl('/');
@@ -29,7 +29,7 @@ export class Login {
   }
 
   google() {
-    window.location.href = 'http://localhost:8080/oauth2/authorization/google';
+    window.location.href = '/oauth2/authorization/google';
   }
 }
 

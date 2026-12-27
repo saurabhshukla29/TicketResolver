@@ -2,10 +2,11 @@ package com.supportIQ.ticket_service.Controllers;
 
 import com.supportIQ.ticket_service.Dtos.TicketRequest;
 import com.supportIQ.ticket_service.Entities.Tickets;
-import com.supportIQ.ticket_service.Repositories.TicketsRepo;
 import com.supportIQ.ticket_service.Services.TicketsService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,10 +19,16 @@ public class TicketsController {
         this.service = service;
     }
 
-    @PostMapping("/api/tickets")
-    public ResponseEntity<Tickets> CreateTickets(@RequestBody TicketRequest tickets) {
+    private Long userId(Jwt jwt) {
+        String jwtSubject = jwt.getSubject();
+        assert jwtSubject != null;
+        return Long.valueOf(jwtSubject);
+    }
 
-        Tickets TicketResp = service.createTickets(tickets);
+    @PostMapping("/api/tickets")
+    public ResponseEntity<Tickets> CreateTickets(@RequestBody TicketRequest tickets, @AuthenticationPrincipal Jwt jwt) {
+
+        Tickets TicketResp = service.createTickets(tickets, userId(jwt));
 
         if(TicketResp == null) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
@@ -42,13 +49,13 @@ public class TicketsController {
     }
 
     @GetMapping("api/tickets")
-    public ResponseEntity<List<Tickets>> getAllTickets() {
+    public ResponseEntity<List<Tickets>> getAllTickets(@AuthenticationPrincipal Jwt jwt) {
 
-        List<Tickets> TicketResp = service.getAllTickets();
+        List<Tickets> TicketResp = service.mine(userId(jwt));
 
-        if(TicketResp.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
+//        if(TicketResp.isEmpty()) {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+//        }
 
         return ResponseEntity.status(HttpStatus.OK).body(TicketResp);
     }

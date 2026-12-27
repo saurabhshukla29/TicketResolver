@@ -1,9 +1,6 @@
 package com.supportIQ.ticket_service.Entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ForeignKey;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
@@ -16,14 +13,18 @@ import java.time.Instant;
 public class Tickets {
 
     @Id
-    private long TicketId;
-    private long UserId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long ticketId;
+    private Long userId;
     private String title;
-    private String type;
+    @Column(length = 4000)
     private String description;
+    private String category;
+    private String priority;
+    private String status = "OPEN";
     // auto update columns
     @CreationTimestamp @Column(updatable = false)
-    private Instant CRDate;
+    private Instant crDate;
     @UpdateTimestamp
-    private Instant LModDate;
+    private Instant lastModDate;
 }

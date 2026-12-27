@@ -3,3 +3,4 @@
 **/.env
 **/docker-compose.yml
 **/application.properties
+**/application.yaml
