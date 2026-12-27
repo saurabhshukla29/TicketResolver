@@ -1,0 +1,163 @@
+.signup-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: #fff;
+}
+
+.brand-panel {
+  background: #6958d8;
+  color: #fff;
+  padding: 34px 42px;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Manrope';
+  font-size: 20px;
+}
+
+.brand span {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #fff;
+  color: #6958d8;
+  display: grid;
+  place-items: center;
+}
+
+.quote {
+  position: absolute;
+  left: 42px;
+  bottom: 72px;
+}
+
+.orb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b4aaf5, #fff);
+  margin-bottom: 22px;
+}
+
+.quote p {
+  font-family: 'Manrope';
+  font-size: 28px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.quote small {
+  display: block;
+  margin-top: 16px;
+  color: #cbc5f5;
+}
+
+.form-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.back {
+  position: absolute;
+  right: 42px;
+  top: 34px;
+  color: #8e94a3;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.form-panel form {
+  width: 360px;
+}
+
+.form-panel form > p:first-child {
+  margin: 0;
+  color: #9da3b1;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+
+.form-panel h1 {
+  font-family: 'Manrope';
+  font-size: 26px;
+  margin: 8px 0 30px;
+}
+
+.name-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-panel label {
+  display: grid;
+  gap: 8px;
+  color: #555d70;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.form-panel input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #e5e8ef;
+  border-radius: 8px;
+  padding: 0 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.sign-up {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #6657d9;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 22px;
+}
+
+.login-link {
+  margin-top: 20px;
+  text-align: center;
+  color: #8e94a3;
+  font-size: 12px;
+}
+
+.login-link a {
+  color: #6657d9;
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+@media (max-width: 760px) {
+  .signup-page {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    min-height: 140px;
+  }
+
+  .quote {
+    display: none;
+  }
+
+  .form-panel {
+    padding: 80px 24px 40px;
+  }
+}

@@ -1,0 +1,51 @@
+<main class="signup-page">
+  <section class="brand-panel">
+    <a class="brand" routerLink="/"><span>R</span>Resolve</a>
+    <div class="quote">
+      <div class="orb"></div>
+      <p>Great support starts with<br />a simple conversation.</p>
+      <small>Resolve customer operations</small>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <a class="back" routerLink="/">← Back to home</a>
+    <form (submit)="register($event, firstName.value, lastName.value, email.value, password.value, confirmPassword.value)">
+      <p>CREATE YOUR ACCOUNT</p>
+      <h1>Sign up for Resolve</h1>
+
+      <div class="name-fields">
+        <label>
+          First name
+          <input #firstName type="text" placeholder="First name" required />
+        </label>
+        <label>
+          Last name
+          <input #lastName type="text" placeholder="Last name" required />
+        </label>
+      </div>
+
+      <label>
+        Email address
+        <input #email type="email" placeholder="you@company.com" required />
+      </label>
+
+      <label>
+        Password
+        <input #password type="password" placeholder="Create a password" required />
+      </label>
+
+      <label>
+        Confirm password
+        <input #confirmPassword type="password" placeholder="Confirm your password" required />
+      </label>
+
+      <button class="sign-up" type="submit">Create account</button>
+
+      <p class="login-link">
+        Already have an account?
+        <a routerLink="/login">Log in</a>
+      </p>
+    </form>
+  </section>
+</main>

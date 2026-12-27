@@ -4,12 +4,15 @@ import { Tickets } from './pages/tickets/tickets';
 import { TicketCreate } from './pages/ticket-create/ticket-create';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { Login } from './pages/login/login';
+import { Signup } from './pages/signup/signup';
+import { authGuard } from './service/auth/auth';
 
 export const routes: Routes = [
-  { path: '', component: Home },
-  { path: 'tickets', component: Tickets },
-  { path: 'tickets/new', component: TicketCreate },
-  { path: 'dashboard', component: Dashboard },
+  { path: '', component: Home, canActivate: [authGuard]  },
+  { path: 'tickets', component: Tickets, canActivate: [authGuard] },
+  { path: 'tickets/new', component: TicketCreate, canActivate: [authGuard] },
+  { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
   { path: 'login', component: Login },
+  { path: 'signup', component: Signup },
   { path: '**', redirectTo: '' },
 ];
