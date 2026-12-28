@@ -4,7 +4,7 @@
     <header class="topbar">
       <div>
         <p class="eyebrow">CUSTOMER PORTAL</p>
-        <h1>Good morning, Alex</h1>
+        <h1>Welcome, {{ auth.currentUser()?.firstName || 'Customer' }}</h1>
       </div>
       <div class="actions">
         <button class="icon-button" aria-label="Notifications">&#128276;<i></i></button>
@@ -21,30 +21,27 @@
     </section>
 
     <section class="stats">
-      <article><span class="stat-icon purple">&#9638;</span><div><small>Open tickets</small><strong>4</strong></div><em>2 updates</em></article>
-      <article><span class="stat-icon amber">&#9716;</span><div><small>Pending</small><strong>2</strong></div><em>Needs action</em></article>
-      <article><span class="stat-icon green">&#10003;</span><div><small>Resolved</small><strong>18</strong></div><em>This month</em></article>
+      <article><span class="stat-icon purple">&#9638;</span><div><small>Open tickets</small><strong>{{ summary()?.open ?? 0 }}</strong></div><em>Current</em></article>
+      <article><span class="stat-icon amber">&#9716;</span><div><small>Pending</small><strong>{{ summary()?.pending ?? 0 }}</strong></div><em>Needs action</em></article>
+      <article><span class="stat-icon green">&#10003;</span><div><small>Resolved</small><strong>{{ summary()?.resolved ?? 0 }}</strong></div><em>Completed</em></article>
     </section>
 
     <section class="content-grid">
       <div class="panel ticket-panel">
         <div class="panel-head"><div><p>RECENT ACTIVITY</p><h3>Your tickets</h3></div><a routerLink="/tickets">View all <span>→</span></a></div>
         <div class="ticket-list">
-          <article>
-            <div class="ticket-status indigo"></div>
-            <div class="ticket-main"><div><strong>Unable to access my account</strong><span class="priority">High</span></div><small>#TKT-1042 · Updated 12 min ago</small></div>
-            <div class="ticket-meta"><span class="status open">Open</span><span>Billing</span></div>
-          </article>
-          <article>
-            <div class="ticket-status amber-bar"></div>
-            <div class="ticket-main"><div><strong>Invoice payment not reflected</strong></div><small>#TKT-1038 · Updated 2 hours ago</small></div>
-            <div class="ticket-meta"><span class="status pending">Pending</span><span>Payments</span></div>
-          </article>
-          <article>
-            <div class="ticket-status green-bar"></div>
-            <div class="ticket-main"><div><strong>Update workspace permissions</strong></div><small>#TKT-1029 · Updated yesterday</small></div>
-            <div class="ticket-meta"><span class="status resolved">Resolved</span><span>Account</span></div>
-          </article>
+          @for (ticket of tickets().slice(0, 5); track ticket.ticketId) {
+            <article>
+              <div class="ticket-status indigo"></div>
+              <div class="ticket-main">
+                <div><strong>{{ ticket.title }}</strong><span class="priority">{{ ticket.priority }}</span></div>
+                <small>#TKT-{{ ticket.ticketId }} · Updated {{ ticket.lastModDate | date:'medium' }}</small>
+              </div>
+              <div class="ticket-meta"><span class="status" [class.open]="ticket.status === 'OPEN'">{{ ticket.status }}</span><span>{{ ticket.category }}</span></div>
+            </article>
+          } @empty {
+            <article><div class="ticket-main"><strong>No recent tickets</strong></div></article>
+          }
         </div>
       </div>
 

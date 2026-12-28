@@ -38,6 +38,10 @@ public class UsersService {
         return usersRepo.findAll();
     }
 
+    public Users getCurrentUser(long userId) {
+        return usersRepo.findById(userId).orElse(null);
+    }
+
     public Users updateUsers(long id, UsersRequest userReq) {
         Users user = getUsers(id);
         user.setEmail(userReq.Email());

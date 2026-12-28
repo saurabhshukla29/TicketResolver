@@ -1,5 +1,7 @@
 package com.supportIQ.ticket_service.Entities;
 
+import com.supportIQ.ticket_service.Dtos.Enums.Category;
+import com.supportIQ.ticket_service.Dtos.Enums.Status;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,9 +21,11 @@ public class Tickets {
     private String title;
     @Column(length = 4000)
     private String description;
-    private String category;
+    @Enumerated(EnumType.STRING)
+    private Category category;
     private String priority;
-    private String status = "OPEN";
+    @Enumerated(EnumType.STRING)
+    private Status status = Status.OPEN;
     // auto update columns
     @CreationTimestamp @Column(updatable = false)
     private Instant crDate;

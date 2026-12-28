@@ -22,6 +22,7 @@ public class Security {
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/api/auth/**", "/error").permitAll()
                         .requestMatchers("/api/tickets/**").authenticated()
+                        .requestMatchers("/api/users/me").authenticated()
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()))
                 .build();

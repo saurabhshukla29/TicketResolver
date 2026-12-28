@@ -1,11 +1,12 @@
 package com.supportIQ.ticket_service.Dtos;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import com.supportIQ.ticket_service.Dtos.Enums.Category;
 
 public record TicketRequest(
         @NotBlank String title,
         @NotBlank String description,
-        @NotBlank String category,
-        @NotBlank String priority,
-        @NotBlank String status) {}
+        @NotNull Category category,
+        @NotBlank String priority) {}
 

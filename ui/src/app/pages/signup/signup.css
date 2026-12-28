@@ -6,7 +6,7 @@
 }
 
 .brand-panel {
-  background: #6958d8;
+  background: linear-gradient(145deg,#7463df 0%,#5545bd 100%);
   color: #fff;
   padding: 34px 42px;
   position: relative;
@@ -64,6 +64,7 @@
   position: relative;
   display: grid;
   place-items: center;
+  background: radial-gradient(circle at 80% 10%,#f8f7ff 0,transparent 24%);
 }
 
 .back {
@@ -117,18 +118,22 @@
   outline: none;
   box-sizing: border-box;
 }
+.form-panel input:hover { border-color:#d8dce7; }
+.form-panel input:focus { border-color:#7567d8; box-shadow:0 0 0 4px rgba(117,103,216,.09); }
 
 .sign-up {
   width: 100%;
   height: 44px;
   border: 0;
   border-radius: 8px;
-  background: #6657d9;
+  background: linear-gradient(135deg,#7565e6,#5e4ed0);
   color: #fff;
   font-weight: 700;
   cursor: pointer;
   margin-top: 22px;
+  box-shadow:0 8px 18px rgba(102,87,217,.18);
 }
+.sign-up:hover { transform:translateY(-1px); box-shadow:0 11px 22px rgba(102,87,217,.24); }
 
 .login-link {
   margin-top: 20px;

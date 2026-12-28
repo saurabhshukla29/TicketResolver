@@ -8,5 +8,6 @@ import java.util.List;
 
 @Repository
 public interface TicketsRepo extends JpaRepository<Tickets, Long> {
-    public List<Tickets> findByUserIdOrderByLastModDateDesc(Long userId);
+    List<Tickets> findByUserIdOrderByLastModDateDesc(Long userId);
+
 }

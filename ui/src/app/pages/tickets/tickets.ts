@@ -3,7 +3,17 @@ import { RouterLink } from '@angular/router';
 import { Sidebar } from '../../layout/sidebar/sidebar';
 import { HttpClient } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
-import { error } from 'console';
+
+export interface Ticket {
+  ticketId: number;
+  title: string;
+  description: string;
+  category: string;
+  priority: string;
+  status: string;
+  crDate: string;
+  lastModDate: string;
+}
 
 @Component({
   imports: [RouterLink, Sidebar, DatePipe],
@@ -12,11 +22,25 @@ import { error } from 'console';
   templateUrl: './tickets.html',
 })
 export class Tickets {
-  tickets = signal<any[]>([]);
+  tickets = signal<Ticket[]>([]);
+  selectedStatus = signal('ALL');
 
   constructor() {
-    inject(HttpClient).get<any[]>('/api/tickets')
-      .subscribe(list => this.tickets.set(list),
-        error => console.error('Failed to fetch tickets', error));
+    inject(HttpClient).get<Ticket[]>('/api/tickets').subscribe({
+      next: list => this.tickets.set(list),
+      error: error => console.error('Failed to fetch tickets', error),
+    });
+  }
+
+  count(status: string) {
+    return status === 'ALL'
+      ? this.tickets().length
+      : this.tickets().filter(ticket => ticket.status === status).length;
+  }
+
+  filteredTickets() {
+    return this.selectedStatus() === 'ALL'
+      ? this.tickets()
+      : this.tickets().filter(ticket => ticket.status === this.selectedStatus());
   }
 }

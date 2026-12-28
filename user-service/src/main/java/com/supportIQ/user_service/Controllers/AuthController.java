@@ -2,64 +2,65 @@ package com.supportIQ.user_service.Controllers;
 
 import com.supportIQ.user_service.Dtos.LoginRequest;
 import com.supportIQ.user_service.Dtos.UsersRequest;
-import com.supportIQ.user_service.Entities.Users;
-import com.supportIQ.user_service.Repositories.UsersRepo;
+import com.supportIQ.user_service.Services.AuthService;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
-import org.springframework.security.oauth2.jwt.JwsHeader;
-import org.springframework.security.oauth2.jwt.JwtClaimsSet;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.time.Instant;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
+    private final AuthService authService;
 
-    private final UsersRepo repo;
-    private final PasswordEncoder passwords;
-    private final JwtEncoder jwt;
-
-    public AuthController(UsersRepo repo, PasswordEncoder passwords, JwtEncoder jwt) {
-        this.repo = repo;
-        this.passwords = passwords;
-        this.jwt = jwt;
+    public AuthController(AuthService authService) {
+        this.authService = authService;
     }
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public void register(@RequestBody UsersRequest req) {
-        if (repo.findByEmail(req.Email()).isPresent())
-            throw new ResponseStatusException(HttpStatus.CONFLICT);
-        Users user = new Users();
-        user.setEmail(req.Email());
-        user.setPassword(passwords.encode(req.Password()));
-        user.setFirstName(req.FirstName());
-        user.setLastName(req.LastName());
-        repo.save(user);
+        authService.register(req);
     }
 
     @PostMapping("/login")
-    public Map<String, String> login(@RequestBody LoginRequest req) {
-        Users user = repo.findByEmail(req.Email())
-                .filter(u -> passwords.matches(req.Password(), u.getPassword()))
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+    public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest req) {
+        return session(authService.login(req));
+    }
 
-        var claims = JwtClaimsSet.builder()
-                .subject(String.valueOf(user.getUserId()))
-                .claim("role", "CUSTOMER")   // store roles in the entity later
-                .issuedAt(Instant.now())
-                .expiresAt(Instant.now().plusSeconds(900))
+    @PostMapping("/refresh")
+    public ResponseEntity<Map<String, String>> refresh(
+            @CookieValue(name = "refresh", required = false) String raw) {
+        return session(authService.refresh(raw));
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @CookieValue(name = "refresh", required = false) String raw) {
+        authService.logout(raw);
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, cookie("", 0))
                 .build();
+    }
 
-        var header = JwsHeader.with(MacAlgorithm.HS256).build();
-        String token = jwt.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
-        return Map.of("accessToken", token);
+    private ResponseEntity<Map<String, String>> session(AuthService.Tokens tokens) {
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie(tokens.refreshToken(), 604800))
+                .body(Map.of("accessToken", tokens.accessToken()));
+    }
+
+    private String cookie(String value, long seconds) {
+        return ResponseCookie.from("refresh", value)
+                .httpOnly(true)
+                .secure(false)   // true in production with HTTPS
+                .sameSite("Strict")
+                .path("/api/auth")
+                .maxAge(seconds)
+                .build()
+                .toString();
     }
 }

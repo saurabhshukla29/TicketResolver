@@ -10,8 +10,10 @@
     </header>
     <section class="toolbar">
       <div class="tabs">
-        <button class="active">All <b>24</b></button><button>Open <b>4</b></button
-        ><button>Pending <b>2</b></button><button>Resolved</button>
+        <button [class.active]="selectedStatus() === 'ALL'" (click)="selectedStatus.set('ALL')">All <b>{{ count('ALL') }}</b></button>
+        <button [class.active]="selectedStatus() === 'OPEN'" (click)="selectedStatus.set('OPEN')">Open <b>{{ count('OPEN') }}</b></button>
+        <button [class.active]="selectedStatus() === 'PENDING'" (click)="selectedStatus.set('PENDING')">Pending <b>{{ count('PENDING') }}</b></button>
+        <button [class.active]="selectedStatus() === 'RESOLVED'" (click)="selectedStatus.set('RESOLVED')">Resolved <b>{{ count('RESOLVED') }}</b></button>
       </div>
       <button class="filter">Filter <span>☷</span></button>
     </section>
@@ -19,11 +21,11 @@
       <div class="table-head">
         <span>Ticket</span><span>Status</span><span>Category</span><span>Last updated</span>
       </div>
-        @for (t of tickets(); track t.id) {
+        @for (t of filteredTickets(); track t.ticketId) {
           <article>
-            <div><strong>{{ t.title }}</strong><small>#TKT-{{ t.id }}</small></div>
+            <div><strong>{{ t.title }}</strong><small>#TKT-{{ t.ticketId }}</small></div>
             <span class="status" [class.open]="t.status === 'OPEN'">{{ t.status }}</span>
-            <span>{{ t.category }}</span><span>{{ t.updatedAt | date: 'medium' }}</span>
+            <span>{{ t.category }}</span><span>{{ t.lastModDate | date: 'medium' }}</span>
           </article>
         } @empty {
           <p>No tickets yet.</p>

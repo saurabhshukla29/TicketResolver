@@ -5,7 +5,7 @@
   background: #fff;
 }
 .brand-panel {
-  background: #6958d8;
+  background: linear-gradient(145deg,#7463df 0%,#5545bd 100%);
   color: #fff;
   padding: 34px 42px;
   position: relative;
@@ -66,6 +66,7 @@
   position: relative;
   display: grid;
   place-items: center;
+  background: radial-gradient(circle at 80% 10%,#f8f7ff 0,transparent 24%);
 }
 .back {
   position: absolute;
@@ -106,7 +107,12 @@
   border-radius: 8px;
   padding: 0 12px;
   outline: none;
+  background:#fff;
 }
+.form-panel input[type='email']:hover,
+.password input:hover { border-color:#d8dce7; }
+.form-panel input[type='email']:focus,
+.password input:focus { border-color:#7567d8; box-shadow:0 0 0 4px rgba(117,103,216,.09); }
 .password {
   position: relative;
 }
@@ -119,6 +125,7 @@
   background: transparent;
   color: #7770a8;
   font-size: 10px;
+  cursor:pointer;
 }
 .options {
   display: flex;
@@ -144,11 +151,13 @@
   height: 44px;
   border: 0;
   border-radius: 8px;
-  background: #6657d9;
+  background: linear-gradient(135deg,#7565e6,#5e4ed0);
   color: #fff;
   font-weight: 700;
-  cursor : pointer;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(102,87,217,.18);
 }
+.sign-in:hover { transform:translateY(-1px); box-shadow:0 11px 22px rgba(102,87,217,.24); }
 .divider {
   height: 54px;
   display: flex;
@@ -174,7 +183,9 @@
   background: #fff;
   color: #555d70;
   font-size: 12px;
+  cursor:pointer;
 }
+.google:hover { border-color:#d8dce7; background:#fafaff; }
 .google b {
   color: #4285f4;
   margin-right: 8px;

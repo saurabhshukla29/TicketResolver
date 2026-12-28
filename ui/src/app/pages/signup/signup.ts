@@ -21,7 +21,7 @@ export class Signup {
     }
 
     this.http.post(
-      'http://localhost:8081/api/auth/register',
+      '/api/auth/register',
       {
         Email: email,
         Password: password,

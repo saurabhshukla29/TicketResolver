@@ -18,16 +18,18 @@
           </div>
         </div>
           <form (submit)="submitTicket($event, title.value, category.value, priority.value, description.value)">
-            <input #title required placeholder="A short summary of the issue" />
+            <input #title required placeholder="Subject" />
             <select #category required>
               <option value="">Choose a category</option>
-              <option>Account & access</option>
-              <option>Billing & payments</option>
+              @for (category of categories(); track category) {
+                <option [value]="category">{{ categoryLabels[category] || category }}</option>
+              }
             </select>
             <select #priority required> 
-              <option>Low</option>
-              <option>Medium</option>
-              <option>High</option>
+              <option value="">Choose a priority</option>
+              @for (priority of priorities(); track priority) {
+                <option [value]="priority">{{ priorityLabels[priority] || priority }}</option>
+              }
             </select>
             <textarea #description required></textarea>
             <button type="button" class="cancel" routerLink="/tickets">Cancel</button>
