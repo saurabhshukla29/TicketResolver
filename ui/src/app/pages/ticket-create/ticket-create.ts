@@ -1,7 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Sidebar } from '../../layout/sidebar/sidebar';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { catchError, filter, switchMap, take, timeout, timer } from 'rxjs';
+import { of } from 'rxjs';
+
+interface CreatedTicket {
+  ticketId: number;
+}
+
+interface TicketMessage {
+  sender: string;
+  text: string;
+}
 
 @Component({
   imports: [RouterLink, Sidebar],
@@ -11,9 +22,11 @@ import { Router, RouterLink } from '@angular/router';
 })
 export class TicketCreate {
   private http = inject(HttpClient);
-  private router = inject(Router);
   categories = signal<string[]>([]);
   priorities = signal<string[]>([]);
+  submitting = signal(false);
+  aiStatus = signal<'IDLE' | 'ANALYZING' | 'ANSWERED' | 'TIMEOUT' | 'ERROR'>('IDLE');
+  aiReply = signal('');
   priorityLabels: Record<string, string> = {
     LOW: 'Low',
     MEDIUM: 'Medium',
@@ -41,10 +54,35 @@ export class TicketCreate {
 
   submitTicket(event: Event, title: string, category: string, priority: string, description: string) {
     event.preventDefault();
-    this.http.post('/api/tickets', { title, category, priority, description })
+    this.submitting.set(true);
+    this.aiStatus.set('IDLE');
+    this.aiReply.set('');
+    this.http.post<CreatedTicket>('/api/tickets', { title, category, priority, description })
       .subscribe({
-      next: () => this.router.navigateByUrl('/tickets'),
-      error: () => alert('Could not create ticket'),
+      next: ticket => {
+        this.submitting.set(false);
+        this.aiStatus.set('ANALYZING');
+        timer(0, 1000).pipe(
+          switchMap(() => this.http.get<TicketMessage[]>(`/api/tickets/${ticket.ticketId}/messages`)),
+          filter(messages => messages.some(message => message.sender === 'AI')),
+          take(1),
+          timeout(12000),
+          catchError(() => {
+            this.aiStatus.set('TIMEOUT');
+            return of([]);
+          }),
+        ).subscribe(messages => {
+          const reply = messages.find(message => message.sender === 'AI')?.text;
+          if (reply) {
+            this.aiReply.set(reply);
+            this.aiStatus.set('ANSWERED');
+          }
+        });
+      },
+      error: () => {
+        this.submitting.set(false);
+        this.aiStatus.set('ERROR');
+      },
     });
   }
 }

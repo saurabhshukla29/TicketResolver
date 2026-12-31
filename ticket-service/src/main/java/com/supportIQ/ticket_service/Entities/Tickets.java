@@ -31,4 +31,8 @@ public class Tickets {
     private Instant crDate;
     @UpdateTimestamp
     private Instant lastModDate;
+
+    public Tickets orElseThrow(Object o) {
+        return null;
+    }
 }

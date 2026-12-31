@@ -1,0 +1,90 @@
+<div class="app-shell">
+  <main class="chat-page">
+    <header class="topbar">
+      <a class="back" routerLink="/tickets">← Back to tickets</a>
+      @if (ticket(); as ticket) {
+        <div class="ticket-heading">
+          <p>#TKT-{{ ticket.ticketId }} · {{ ticket.category }}</p>
+          <h1>{{ ticket.title }}</h1>
+        </div>
+        <span class="status">{{ ticket.status }}</span>
+      } @else {
+        <div class="ticket-heading">
+          <p>TICKET CHAT</p>
+          <h1>Ticket conversation</h1>
+        </div>
+      }
+    </header>
+
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+
+    <section class="conversation">
+      @if (loading()) {
+        <div class="empty">Loading conversation...</div>
+      } @else {
+        @for (message of messages(); track message.id) {
+          <article class="message" [class.customer]="message.sender === 'CUSTOMER'">
+            <div class="avatar" [class.ai]="message.sender === 'AI'" [class.agent]="message.sender === 'AGENT'">
+              {{ message.sender === 'CUSTOMER' ? 'Y' : message.sender === 'AI' ? 'AI' : 'A' }}
+            </div>
+            <div class="bubble">
+              <div class="meta">
+                <strong>{{ senderLabel(message.sender) }}</strong>
+                @if (message.createdAt) {
+                  <time>{{ message.createdAt | date:'medium' }}</time>
+                }
+              </div>
+              <p>{{ message.text }}</p>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty">
+            <span>✦</span>
+            <strong>No messages yet</strong>
+            <p>Your AI support response will appear here when it is ready.</p>
+          </div>
+        }
+      }
+    </section>
+
+    <form class="composer" (submit)="send($event, messageInput)">
+      <textarea
+        #messageInput
+        required
+        maxlength="4000"
+        placeholder="Type your message..."
+        [disabled]="sending() || dailyLimit().remaining <= 0 || ticket()?.status === 'RESOLVED' || ticket()?.status === 'ESCALATED'">
+      </textarea>
+      <div class="composer-footer">
+        <small>
+          @if (ticket()?.status === 'ESCALATED') {
+            This ticket has been transferred to a support agent.
+          } @else if (ticket()?.status === 'RESOLVED') {
+            This ticket is resolved.
+          } @else if (dailyLimit().remaining <= 0) {
+            Daily limit reached. Try again tomorrow.
+          } @else {
+            {{ dailyLimit().remaining }} of {{ dailyLimit().limit }} messages remaining today
+          }
+        </small>
+        <button type="submit" [disabled]="sending() || dailyLimit().remaining <= 0 || ticket()?.status === 'RESOLVED' || ticket()?.status === 'ESCALATED'">
+          {{ sending() ? 'Sending...' : 'Send' }}
+        </button>
+      </div>
+    </form>
+
+    <footer class="actions">
+      <div>
+        <strong>Is your issue resolved?</strong>
+        <small>Mark it solved when your issue is complete.</small>
+      </div>
+      <div class="buttons">
+        <button class="resolve" (click)="close('resolve')" [disabled]="closing() !== null">
+          {{ closing() === 'resolve' ? 'Resolving...' : 'Mark as solved' }}
+        </button>
+      </div>
+    </footer>
+  </main>
+</div>

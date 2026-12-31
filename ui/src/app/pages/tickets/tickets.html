@@ -22,7 +22,7 @@
         <span>Ticket</span><span>Status</span><span>Category</span><span>Last updated</span>
       </div>
         @for (t of filteredTickets(); track t.ticketId) {
-          <article>
+          <article [routerLink]="['/tickets', t.ticketId, 'chat']">
             <div><strong>{{ t.title }}</strong><small>#TKT-{{ t.ticketId }}</small></div>
             <span class="status" [class.open]="t.status === 'OPEN'">{{ t.status }}</span>
             <span>{{ t.category }}</span><span>{{ t.lastModDate | date: 'medium' }}</span>

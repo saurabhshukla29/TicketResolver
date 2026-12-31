@@ -33,8 +33,29 @@
             </select>
             <textarea #description required></textarea>
             <button type="button" class="cancel" routerLink="/tickets">Cancel</button>
-            <button type="submit" class="submit">Submit ticket</button>
+            <button type="submit" class="submit" [disabled]="submitting()">
+              {{ submitting() ? 'Creating ticket...' : 'Submit ticket' }}
+            </button>
           </form>
+          @if (aiStatus() !== 'IDLE') {
+            <div class="ai-result" [class.answer]="aiStatus() === 'ANSWERED'">
+              @if (aiStatus() === 'ANALYZING') {
+                <strong>AI support agent is reviewing your ticket...</strong>
+                <small>This usually takes a few seconds.</small>
+              } @else if (aiStatus() === 'ANSWERED') {
+                <strong>AI support agent response</strong>
+                <p>{{ aiReply() }}</p>
+                <a routerLink="/tickets">View my tickets →</a>
+              } @else if (aiStatus() === 'TIMEOUT') {
+                <strong>Your ticket was created.</strong>
+                <small>The AI agent is still reviewing it. You can view the response in My tickets shortly.</small>
+                <a routerLink="/tickets">View my tickets →</a>
+              } @else {
+                <strong>Could not create ticket.</strong>
+                <small>Please try again.</small>
+              }
+            </div>
+          }
       </div>
       <aside class="tips">
         <h3>Before you submit</h3>
